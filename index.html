@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYANN GET KEY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#050505;
+    color:#00ff88;
+
+    font-family:Arial,sans-serif;
+
+    overflow:hidden;
+}
+
+/* PIXEL GRID */
+body::before{
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background-image:
+        linear-gradient(#00ff88 1px,transparent 1px),
+        linear-gradient(90deg,#00ff88 1px,transparent 1px);
+
+    background-size:50px 50px;
+
+    opacity:.12;
+
+    pointer-events:none;
+}
+
+/* SCANLINES */
+body::after{
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background:repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,255,136,.025) 4px
+    );
+
+    pointer-events:none;
+}
+
+/* MAIN */
+.container{
+    width:min(500px,92%);
+
+    position:relative;
+    z-index:2;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+
+    font-family:"Press Start 2P";
+    font-size:20px;
+
+    color:#00ff88;
+
+    text-shadow:
+        0 0 8px #00ff88,
+        0 0 20px rgba(0,255,136,.5);
+}
+
+.subtitle{
+    margin-top:12px;
+
+    text-align:center;
+
+    color:#555;
+
+    font-family:"Press Start 2P";
+    font-size:7px;
+}
+
+/* CARD */
+.card{
+    margin-top:25px;
+
+    padding:25px;
+
+    background:rgba(5,5,5,.96);
+
+    border:1px solid #00ff88;
+
+    box-shadow:
+        0 0 25px rgba(0,255,136,.12),
+        inset 0 0 30px rgba(0,255,136,.03);
+}
+
+/* STATUS */
+.status{
+    display:flex;
+    justify-content:space-between;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    background:#090909;
+
+    border:1px solid #222;
+
+    font-family:"Press Start 2P";
+    font-size:7px;
+}
+
+.online{
+    color:#00ff88;
+}
+
+.dot{
+    display:inline-block;
+
+    width:7px;
+    height:7px;
+
+    margin-right:5px;
+
+    background:#00ff88;
+
+    border-radius:50%;
+
+    box-shadow:0 0 10px #00ff88;
+}
+
+/* KEY BOX */
+.key-box{
+    min-height:70px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:15px;
+
+    background:#000;
+
+    border:1px solid #333;
+
+    color:#555;
+
+    font-family:monospace;
+    font-size:16px;
+
+    text-align:center;
+
+    word-break:break-all;
+
+    transition:.2s;
+}
+
+.key-box.active{
+    color:#00ff88;
+
+    border-color:#00ff88;
+
+    box-shadow:
+        0 0 15px rgba(0,255,136,.2),
+        inset 0 0 15px rgba(0,255,136,.04);
+}
+
+/* GET BUTTON */
+.get-btn{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:16px;
+
+    color:#00ff88;
+
+    background:#07100b;
+
+    border:1px solid #00ff88;
+
+    font-family:"Press Start 2P";
+    font-size:9px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.get-btn:hover{
+    color:#000;
+
+    background:#00ff88;
+
+    box-shadow:
+        0 0 20px #00ff88;
+}
+
+.get-btn:active{
+    transform:scale(.97);
+}
+
+/* COPY BUTTON */
+.copy-btn{
+    width:100%;
+
+    margin-top:10px;
+
+    padding:13px;
+
+    color:#888;
+
+    background:#080808;
+
+    border:1px solid #333;
+
+    font-family:"Press Start 2P";
+    font-size:8px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.copy-btn:hover{
+    color:#00ff88;
+
+    border-color:#00ff88;
+
+    box-shadow:
+        0 0 10px rgba(0,255,136,.15);
+}
+
+/* INFO */
+.info{
+    margin-top:18px;
+
+    padding:14px;
+
+    border:1px dashed #222;
+
+    color:#555;
+
+    font-family:monospace;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:20px;
+
+    text-align:center;
+
+    color:#333;
+
+    font-family:"Press Start 2P";
+    font-size:7px;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:25px;
+
+    transform:
+        translate(-50%,100px);
+
+    padding:14px 18px;
+
+    background:#050505;
+
+    border:1px solid #00ff88;
+
+    color:#00ff88;
+
+    font-family:"Press Start 2P";
+    font-size:8px;
+
+    box-shadow:
+        0 0 15px rgba(0,255,136,.3);
+
+    transition:.25s;
+
+    z-index:100;
+}
+
+.toast.show{
+    transform:
+        translate(-50%,0);
+}
+
+/* MOBILE */
+@media(max-width:500px){
+
+    .title{
+        font-size:15px;
+    }
+
+    .subtitle{
+        font-size:6px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .key-box{
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+    <div class="title">
+        NYANN GET KEY
+    </div>
+
+    <div class="subtitle">
+        SCRIPT KEY SYSTEM
+    </div>
+
+
+    <!-- MAIN CARD -->
+    <div class="card">
+
+        <!-- STATUS -->
+        <div class="status">
+
+            <span>
+                <span class="dot"></span>
+                SYSTEM ONLINE
+            </span>
+
+            <span class="online">
+                Get Key
+            </span>
+
+        </div>
+
+
+        <!-- KEY DISPLAY -->
+        <div
+            id="keyBox"
+            class="key-box"
+        >
+            PRESS GET KEY
+        </div>
+
+
+        <!-- GET KEY -->
+        <button
+            class="get-btn"
+            onclick="getKey()"
+        >
+            GET KEY
+        </button>
+
+
+        <!-- COPY KEY -->
+        <button
+            class="copy-btn"
+            onclick="copyKey()"
+        >
+            COPY KEY
+        </button>
+
+
+        <!-- INFO -->
+        <div class="info">
+
+            Nhấn
+            <b style="color:#00ff88;">
+                GET KEY
+            </b>
+
+            để nhận một key ngẫu nhiên.
+
+            <br>
+
+            Dùng key này cho
+            <b style="color:#00ff88;">
+                Lua Script
+            </b>.
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+        NYANN OS © 2026
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+/*
+====================================================
+NYANN GET KEY
+100 RANDOM KEYS
+====================================================
+*/
+
+const KEYS = [
+
+"NYANN-A7K2-X9P4-M3Q8",
+"NYANN-B4T8-K2W6-P9L3",
+"NYANN-C9M5-R7X2-H4Q8",
+"NYANN-D3P7-Y8K4-N6T2",
+"NYANN-E8Q2-L5M9-V4R7",
+"NYANN-F6K3-X8P1-B5T9",
+"NYANN-G2R7-M4Q9-C8L5",
+"NYANN-H9T4-P6K2-X7M3",
+"NYANN-J5L8-Q3R6-N9P2",
+"NYANN-K7M4-V8T1-H5Q9",
+
+"NYANN-L3P9-X6K2-R4M7",
+"NYANN-M8Q5-T2L9-C6P4",
+"NYANN-N4R7-K9M3-V2X8",
+"NYANN-P6T2-H8Q5-L3K9",
+"NYANN-Q9X4-M7P2-R6T8",
+"NYANN-R5K8-C3L7-N9Q2",
+"NYANN-S2M6-V4P9-X8T3",
+"NYANN-T7Q3-K5R8-H2L9",
+"NYANN-V9P4-M6X2-C7K8",
+"NYANN-X3L8-R5T9-Q2M6",
+
+"NYANN-A4P7-K8M2-X5R9",
+"NYANN-B9Q3-L6T8-N4K7",
+"NYANN-C5R8-M2P9-V6X4",
+"NYANN-D8K2-T5Q7-H9L3",
+"NYANN-E3M6-X9R4-P7K2",
+"NYANN-F7L4-Q8T2-C5M9",
+"NYANN-G9P5-K3X7-R8N2",
+"NYANN-H4M8-V6Q3-T9K5",
+"NYANN-J8R2-L5P7-X3Q9",
+"NYANN-K2T6-M9X4-C8R7",
+
+"NYANN-L7Q4-P3K9-V5M2",
+"NYANN-M5X8-R2T6-H9Q3",
+"NYANN-N8K4-C7P2-L5R9",
+"NYANN-P4M7-X8Q3-T2K6",
+"NYANN-Q6R9-H3L5-V8P2",
+"NYANN-R3T7-K9M4-X5Q8",
+"NYANN-S8P2-C4R6-M7L9",
+"NYANN-T5K9-V3Q7-H8M2",
+"NYANN-V2X6-P9L4-R5K8",
+"NYANN-X7M3-Q4T9-C6P2",
+
+"NYANN-A9R5-K2L8-M7X4",
+"NYANN-B6P3-T8Q9-H4K2",
+"NYANN-C2M7-X5R8-L9P4",
+"NYANN-D7Q4-K3T9-V6M2",
+"NYANN-E5L8-P2X7-R9K4",
+"NYANN-F9M2-C6Q5-T8P3",
+"NYANN-G4K7-V9R2-M5X8",
+"NYANN-H6P9-L3T5-Q8K2",
+"NYANN-J2R8-M7Q4-C5X9",
+"NYANN-K9T3-P6L2-V4M8",
+
+"NYANN-L4X7-R9K5-Q2P8",
+"NYANN-M7Q2-C8T4-H5L9",
+"NYANN-N3K8-P5R7-X9M2",
+"NYANN-P8M4-V2Q6-T7K9",
+"NYANN-Q5L9-X3K7-R8P2",
+"NYANN-R8T2-H4M6-C9Q5",
+"NYANN-S4P7-K9X2-V5R8",
+"NYANN-T9M5-Q2L8-P6K3",
+"NYANN-V6R4-C8T9-M2X7",
+"NYANN-X2Q8-K5P4-L9M6",
+
+"NYANN-A6M9-R3K5-T8Q2",
+"NYANN-B3X7-P9L2-C6R8",
+"NYANN-C8T5-K4M9-V2P7",
+"NYANN-D5Q2-X8R6-L3K9",
+"NYANN-E9K4-M6P8-T2X5",
+"NYANN-F2R7-Q5L9-C8M3",
+"NYANN-G8P4-V3K7-R9T2",
+"NYANN-H5M2-X7Q8-L4K9",
+"NYANN-J9R6-C2P5-T8M4",
+"NYANN-K4L8-Q7X3-V5R2",
+
+"NYANN-L9P3-M5T8-K2Q7",
+"NYANN-M2R6-X9K4-C7P8",
+"NYANN-N7Q5-V2L9-T4M8",
+"NYANN-P3K8-R6X2-H9Q5",
+"NYANN-Q8M4-C5T7-L2P9",
+"NYANN-R2X9-K7Q4-V6M5",
+"NYANN-S6P8-T3R9-M4K2",
+"NYANN-T4L7-X8P2-Q5M9",
+"NYANN-V8K5-R2M7-C9T4",
+"NYANN-X5Q3-P7L8-K2R6",
+
+"NYANN-A2T9-M6K4-X8P5",
+"NYANN-B8R4-Q2L7-V9M3",
+"NYANN-C4P6-K8T2-R5X9",
+"NYANN-D9M3-X5Q8-L2K7",
+"NYANN-E7K5-P4R9-C2M8",
+"NYANN-F4Q8-T7L2-X9P5",
+"NYANN-G3M9-R5K2-V8Q6",
+"NYANN-H8P2-C6X9-M4T7",
+"NYANN-J6L5-Q9R3-K2V8",
+"NYANN-K5X8-M3P7-T9Q2",
+
+"NYANN-L2R9-V7K4-C5M8",
+"NYANN-M9Q6-X2T5-P8L3",
+"NYANN-N5K7-R8M2-Q4X9",
+"NYANN-P7T4-C9L5-V2K8",
+"NYANN-Q3M8-X6P2-R9T5",
+"NYANN-R9K2-H5Q7-M8L4",
+"NYANN-S5X7-P3T9-C8K2",
+"NYANN-T8M4-V6R2-Q9L5",
+"NYANN-V4Q9-K7P3-X2M8",
+"NYANN-X9R5-L4K8-T2Q6"
+"NYANN-₫gu583092-ote4-T02"
+
+];
+
+
+/*
+====================================================
+CURRENT KEY
+====================================================
+*/
+
+let currentKey = "";
+
+
+/*
+====================================================
+GET RANDOM KEY
+====================================================
+*/
+
+function getKey(){
+
+    const randomIndex =
+        Math.floor(
+            Math.random() * KEYS.length
+        );
+
+
+    currentKey =
+        KEYS[randomIndex];
+
+
+    const keyBox =
+        document.getElementById(
+            "keyBox"
+        );
+
+
+    keyBox.textContent =
+        currentKey;
+
+
+    keyBox.classList.add(
+        "active"
+    );
+
+
+    showToast(
+        "ĐÃ NHẬN KEY!"
+    );
+
+}
+
+
+/*
+====================================================
+COPY KEY
+====================================================
+*/
+
+function copyKey(){
+
+    if(!currentKey){
+
+        showToast(
+            "HÃY BẤM GET KEY TRƯỚC!"
+        );
+
+        return;
+    }
+
+
+    if(
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ){
+
+        navigator.clipboard
+            .writeText(currentKey)
+            .then(() => {
+
+                showToast(
+                    "ĐÃ COPY KEY!"
+                );
+
+            })
+            .catch(() => {
+
+                fallbackCopy();
+
+            });
+
+    }else{
+
+        fallbackCopy();
+
+    }
+
+}
+
+
+/*
+====================================================
+FALLBACK COPY
+====================================================
+*/
+
+function fallbackCopy(){
+
+    const textarea =
+        document.createElement(
+            "textarea"
+        );
+
+
+    textarea.value =
+        currentKey;
+
+
+    textarea.style.position =
+        "fixed";
+
+
+    textarea.style.opacity =
+        "0";
+
+
+    document.body.appendChild(
+        textarea
+    );
+
+
+    textarea.select();
+
+
+    try{
+
+        document.execCommand(
+            "copy"
+        );
+
+        showToast(
+            "ĐÃ COPY KEY!"
+        );
+
+    }catch{
+
+        showToast(
+            "KHÔNG COPY ĐƯỢC!"
+        );
+
+    }
+
+
+    textarea.remove();
+
+}
+
+
+/*
+====================================================
+TOAST
+====================================================
+*/
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+
+    window.toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },2000);
+
+}
+
+
+/*
+====================================================
+CONSOLE
+====================================================
+*/
+
+console.log(
+    "%cNYANN GET KEY",
+    "color:#00ff88;font-size:20px;font-weight:bold;"
+);
+
+console.log(
+    "Total keys:",
+    KEYS.length
+);
+
+</script>
+
+</body>
+  </html>
